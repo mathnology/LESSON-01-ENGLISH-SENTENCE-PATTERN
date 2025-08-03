@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Sentence Pattern Learning App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .pattern-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .correct {
+            background-color: #10b981 !important;
+            color: white;
+        }
+        
+        .incorrect {
+            background-color: #ef4444 !important;
+            color: white;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">📚</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">English Sentence Pattern</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 bg-green-100 px-3 py-1 rounded-full">
+                        <span class="text-green-600 font-medium">Progress:</span>
+                        <span id="overall-progress" class="text-green-700 font-bold">0%</span>
+                    </div>
+                    <button onclick="showHome()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        🏠 Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Page -->
+        <div id="home-page" class="fade-in">
+            <!-- Hero Section -->
+            <div class="text-center mb-12">
+                <div class="mb-8">
+                    <img src="https://raw.githubusercontent.com/mathnology/Penelitian-Relevan/refs/heads/main/gif%20mathnology.gif" 
+                         alt="Mathnology Learning" 
+                         class="mx-auto w-48 h-48 md:w-64 md:h-64 object-contain rounded-2xl shadow-lg">
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Master English Sentence Patterns
+                </h2>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Pelajari 5 pola kalimat dasar bahasa Inggris dengan cara yang mudah dan menyenangkan. 
+                    Dilengkapi dengan contoh, latihan, dan kuis interaktif!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showLearning()" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105">
+                        🎓 Mulai Belajar
+                    </button>
+                    <button onclick="showQuiz()" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105">
+                        🧠 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="text-4xl mb-4">📖</div>
+                    <h3 class="text-xl font-semibold mb-2">Materi Lengkap</h3>
+                    <p class="text-gray-600">5 pola kalimat dasar dengan penjelasan detail dan contoh yang mudah dipahami</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-semibold mb-2">Latihan Interaktif</h3>
+                    <p class="text-gray-600">Kuis dan latihan soal untuk menguji pemahaman Anda</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-semibold mb-2">Responsive Design</h3>
+                    <p class="text-gray-600">Dapat diakses dengan nyaman di laptop, tablet, dan smartphone</p>
+                </div>
+            </div>
+
+            <!-- Quick Overview -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-center mb-8">5 Pola Kalimat yang Akan Dipelajari</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-blue-800 mb-2">Pattern 1: S + V</h4>
+                        <p class="text-sm text-blue-600">Subject + Verb</p>
+                        <p class="text-xs text-gray-600 mt-1">Contoh: "Birds fly"</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-green-800 mb-2">Pattern 2: S + V + O</h4>
+                        <p class="text-sm text-green-600">Subject + Verb + Object</p>
+                        <p class="text-xs text-gray-600 mt-1">Contoh: "I read books"</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-purple-800 mb-2">Pattern 3: S + V + C</h4>
+                        <p class="text-sm text-purple-600">Subject + Verb + Complement</p>
+                        <p class="text-xs text-gray-600 mt-1">Contoh: "She is beautiful"</p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-orange-800 mb-2">Pattern 4: S + V + IO + DO</h4>
+                        <p class="text-sm text-orange-600">Subject + Verb + Indirect Object + Direct Object</p>
+                        <p class="text-xs text-gray-600 mt-1">Contoh: "He gave me a gift"</p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-xl md:col-span-2 lg:col-span-1">
+                        <h4 class="font-semibold text-red-800 mb-2">Pattern 5: S + V + O + C</h4>
+                        <p class="text-sm text-red-600">Subject + Verb + Object + Complement</p>
+                        <p class="text-xs text-gray-600 mt-1">Contoh: "We call him teacher"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Page -->
+        <div id="learning-page" class="hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Materi Pembelajaran</h2>
+                    <div class="bg-white px-4 py-2 rounded-lg shadow">
+                        <span class="text-sm text-gray-600">Progress: </span>
+                        <span id="learning-progress" class="font-bold text-blue-600">0/5</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="learning-progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Pattern Navigation -->
+            <div class="flex flex-wrap gap-2 mb-8 justify-center">
+                <button onclick="showPattern(1)" id="pattern-btn-1" class="pattern-nav-btn bg-blue-500 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                    Pattern 1: S + V
+                </button>
+                <button onclick="showPattern(2)" id="pattern-btn-2" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Pattern 2: S + V + O
+                </button>
+                <button onclick="showPattern(3)" id="pattern-btn-3" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Pattern 3: S + V + C
+                </button>
+                <button onclick="showPattern(4)" id="pattern-btn-4" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Pattern 4: S + V + IO + DO
+                </button>
+                <button onclick="showPattern(5)" id="pattern-btn-5" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Pattern 5: S + V + O + C
+                </button>
+            </div>
+
+            <!-- Pattern Content -->
+            <div id="pattern-content" class="bg-white rounded-2xl shadow-lg p-8">
+                <!-- Pattern content will be loaded here -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-8">
+                <button onclick="previousPattern()" id="prev-btn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors disabled:opacity-50" disabled>
+                    ← Sebelumnya
+                </button>
+                <button onclick="nextPattern()" id="next-btn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                    Selanjutnya →
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Latihan Soal</h2>
+                    <div class="bg-white px-4 py-2 rounded-lg shadow">
+                        <span class="text-sm text-gray-600">Soal: </span>
+                        <span id="quiz-progress" class="font-bold text-green-600">1/10</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full progress-bar" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Content -->
+            <div id="quiz-content" class="bg-white rounded-2xl shadow-lg p-8">
+                <!-- Quiz content will be loaded here -->
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="hidden bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h3 class="text-2xl font-bold mb-4">Selamat! Kuis Selesai</h3>
+                <div class="text-4xl font-bold mb-4">
+                    <span id="final-score" class="text-green-600">0</span>/10
+                </div>
+                <p id="score-message" class="text-lg text-gray-600 mb-6"></p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="restartQuiz()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        🔄 Ulangi Kuis
+                    </button>
+                    <button onclick="showHome()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        🏠 Kembali ke Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center">
+                <p class="text-gray-600 font-medium">2025 Mathnology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentPattern = 1;
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let completedPatterns = new Set();
+        let selectedAnswer = null;
+
+        // Pattern data
+        const patterns = {
+            1: {
+                title: "Pattern 1: Subject + Verb (S + V)",
+                description: "Pola kalimat paling sederhana yang terdiri dari subjek dan kata kerja.",
+                explanation: "Pola ini digunakan untuk menyatakan tindakan atau keadaan yang dilakukan oleh subjek. Kata kerja bisa berupa kata kerja aksi (action verb) atau kata kerja keadaan (state verb).",
+                structure: "S (Subject) + V (Verb)",
+                examples: [
+                    { sentence: "Birds fly.", breakdown: "Birds (S) + fly (V)", meaning: "Burung-burung terbang." },
+                    { sentence: "She sleeps.", breakdown: "She (S) + sleeps (V)", meaning: "Dia tidur." },
+                    { sentence: "The sun shines.", breakdown: "The sun (S) + shines (V)", meaning: "Matahari bersinar." },
+                    { sentence: "Children play.", breakdown: "Children (S) + play (V)", meaning: "Anak-anak bermain." },
+                    { sentence: "Dogs bark.", breakdown: "Dogs (S) + bark (V)", meaning: "Anjing-anjing menggonggong." }
+                ],
+                tips: [
+                    "Subjek bisa berupa kata benda (noun) atau kata ganti (pronoun)",
+                    "Kata kerja harus sesuai dengan subjek (subject-verb agreement)",
+                    "Untuk subjek tunggal orang ketiga, tambahkan -s/-es pada kata kerja"
+                ]
+            },
+            2: {
+                title: "Pattern 2: Subject + Verb + Object (S + V + O)",
+                description: "Pola kalimat yang terdiri dari subjek, kata kerja, dan objek.",
+                explanation: "Pola ini digunakan ketika tindakan yang dilakukan subjek memerlukan objek. Objek adalah penerima tindakan dari kata kerja transitif.",
+                structure: "S (Subject) + V (Verb) + O (Object)",
+                examples: [
+                    { sentence: "I read books.", breakdown: "I (S) + read (V) + books (O)", meaning: "Saya membaca buku-buku." },
+                    { sentence: "She eats apples.", breakdown: "She (S) + eats (V) + apples (O)", meaning: "Dia makan apel-apel." },
+                    { sentence: "They watch movies.", breakdown: "They (S) + watch (V) + movies (O)", meaning: "Mereka menonton film-film." },
+                    { sentence: "He drives a car.", breakdown: "He (S) + drives (V) + a car (O)", meaning: "Dia mengendarai mobil." },
+                    { sentence: "We study English.", breakdown: "We (S) + study (V) + English (O)", meaning: "Kami belajar bahasa Inggris." }
+                ],
+                tips: [
+                    "Kata kerja dalam pola ini adalah kata kerja transitif (memerlukan objek)",
+                    "Objek bisa berupa kata benda, kata ganti, atau frasa kata benda",
+                    "Objek menjawab pertanyaan 'apa' atau 'siapa' setelah kata kerja"
+                ]
+            },
+            3: {
+                title: "Pattern 3: Subject + Verb + Complement (S + V + C)",
+                description: "Pola kalimat dengan subjek, kata kerja penghubung, dan pelengkap.",
+                explanation: "Pola ini menggunakan linking verb (kata kerja penghubung) yang menghubungkan subjek dengan complement (pelengkap) yang menjelaskan atau menggambarkan subjek.",
+                structure: "S (Subject) + V (Linking Verb) + C (Complement)",
+                examples: [
+                    { sentence: "She is beautiful.", breakdown: "She (S) + is (V) + beautiful (C)", meaning: "Dia cantik." },
+                    { sentence: "The cake tastes sweet.", breakdown: "The cake (S) + tastes (V) + sweet (C)", meaning: "Kue itu rasanya manis." },
+                    { sentence: "He became a doctor.", breakdown: "He (S) + became (V) + a doctor (C)", meaning: "Dia menjadi seorang dokter." },
+                    { sentence: "The flowers smell nice.", breakdown: "The flowers (S) + smell (V) + nice (C)", meaning: "Bunga-bunga itu berbau harum." },
+                    { sentence: "I am happy.", breakdown: "I (S) + am (V) + happy (C)", meaning: "Saya bahagia." }
+                ],
+                tips: [
+                    "Linking verbs: be, become, seem, appear, taste, smell, sound, feel, look",
+                    "Complement bisa berupa adjective (kata sifat) atau noun (kata benda)",
+                    "Complement menjelaskan atau menggambarkan subjek, bukan objek"
+                ]
+            },
+            4: {
+                title: "Pattern 4: Subject + Verb + Indirect Object + Direct Object (S + V + IO + DO)",
+                description: "Pola kalimat dengan subjek, kata kerja, objek tidak langsung, dan objek langsung.",
+                explanation: "Pola ini digunakan ketika ada dua objek: indirect object (penerima) dan direct object (yang diberikan). Indirect object biasanya berupa orang, sedangkan direct object berupa benda.",
+                structure: "S (Subject) + V (Verb) + IO (Indirect Object) + DO (Direct Object)",
+                examples: [
+                    { sentence: "He gave me a gift.", breakdown: "He (S) + gave (V) + me (IO) + a gift (DO)", meaning: "Dia memberi saya hadiah." },
+                    { sentence: "She told us the story.", breakdown: "She (S) + told (V) + us (IO) + the story (DO)", meaning: "Dia menceritakan kisah itu kepada kami." },
+                    { sentence: "I sent him a letter.", breakdown: "I (S) + sent (V) + him (IO) + a letter (DO)", meaning: "Saya mengirim surat kepadanya." },
+                    { sentence: "They bought her flowers.", breakdown: "They (S) + bought (V) + her (IO) + flowers (DO)", meaning: "Mereka membelikan dia bunga-bunga." },
+                    { sentence: "We showed them the way.", breakdown: "We (S) + showed (V) + them (IO) + the way (DO)", meaning: "Kami menunjukkan jalan kepada mereka." }
+                ],
+                tips: [
+                    "Indirect object biasanya berupa pronoun (me, you, him, her, us, them)",
+                    "Bisa juga ditulis: S + V + DO + to/for + IO",
+                    "Kata kerja yang sering digunakan: give, tell, send, show, buy, teach, lend"
+                ]
+            },
+            5: {
+                title: "Pattern 5: Subject + Verb + Object + Complement (S + V + O + C)",
+                description: "Pola kalimat dengan subjek, kata kerja, objek, dan pelengkap objek.",
+                explanation: "Pola ini digunakan ketika ada objek yang memerlukan pelengkap untuk melengkapi makna kalimat. Object complement menjelaskan atau menggambarkan objek.",
+                structure: "S (Subject) + V (Verb) + O (Object) + C (Object Complement)",
+                examples: [
+                    { sentence: "We call him teacher.", breakdown: "We (S) + call (V) + him (O) + teacher (C)", meaning: "Kami memanggilnya guru." },
+                    { sentence: "They made her happy.", breakdown: "They (S) + made (V) + her (O) + happy (C)", meaning: "Mereka membuatnya bahagia." },
+                    { sentence: "I found the book interesting.", breakdown: "I (S) + found (V) + the book (O) + interesting (C)", meaning: "Saya merasa buku itu menarik." },
+                    { sentence: "She painted the wall blue.", breakdown: "She (S) + painted (V) + the wall (O) + blue (C)", meaning: "Dia mengecat tembok biru." },
+                    { sentence: "He considers me a friend.", breakdown: "He (S) + considers (V) + me (O) + a friend (C)", meaning: "Dia menganggap saya sebagai teman." }
+                ],
+                tips: [
+                    "Object complement bisa berupa noun (kata benda) atau adjective (kata sifat)",
+                    "Kata kerja yang sering digunakan: call, make, find, paint, consider, elect, name",
+                    "Object complement menjelaskan objek, bukan subjek"
+                ]
+            }
+        };
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Identifikasi pola kalimat: 'The cat sleeps.'",
+                options: ["S + V", "S + V + O", "S + V + C", "S + V + IO + DO"],
+                correct: 0,
+                explanation: "Kalimat ini hanya memiliki subjek (The cat) dan kata kerja (sleeps), sehingga polanya adalah S + V."
+            },
+            {
+                question: "Manakah yang merupakan contoh pola S + V + O?",
+                options: ["She is happy", "Birds fly", "I eat pizza", "He became a teacher"],
+                correct: 2,
+                explanation: "I (S) + eat (V) + pizza (O). Kalimat ini memiliki subjek, kata kerja transitif, dan objek."
+            },
+            {
+                question: "Dalam kalimat 'The soup tastes delicious', kata 'delicious' berfungsi sebagai:",
+                options: ["Object", "Subject", "Complement", "Indirect Object"],
+                correct: 2,
+                explanation: "'Delicious' adalah complement yang menjelaskan subjek 'the soup' melalui linking verb 'tastes'."
+            },
+            {
+                question: "Identifikasi pola kalimat: 'She gave me a book.'",
+                options: ["S + V + O", "S + V + C", "S + V + IO + DO", "S + V + O + C"],
+                correct: 2,
+                explanation: "She (S) + gave (V) + me (IO) + a book (DO). Ada dua objek: indirect object (me) dan direct object (a book)."
+            },
+            {
+                question: "Manakah yang merupakan linking verb?",
+                options: ["run", "eat", "become", "write"],
+                correct: 2,
+                explanation: "'Become' adalah linking verb yang menghubungkan subjek dengan complement."
+            },
+            {
+                question: "Dalam kalimat 'We call him John', kata 'John' berfungsi sebagai:",
+                options: ["Direct Object", "Indirect Object", "Subject", "Object Complement"],
+                correct: 3,
+                explanation: "'John' adalah object complement yang menjelaskan objek 'him'."
+            },
+            {
+                question: "Pola kalimat 'The children are playing' adalah:",
+                options: ["S + V", "S + V + O", "S + V + C", "S + V + IO + DO"],
+                correct: 0,
+                explanation: "The children (S) + are playing (V). Meskipun menggunakan continuous tense, struktur dasarnya tetap S + V."
+            },
+            {
+                question: "Manakah yang BUKAN contoh pola S + V + C?",
+                options: ["He looks tired", "She became famous", "They are students", "I read newspapers"],
+                correct: 3,
+                explanation: "'I read newspapers' adalah pola S + V + O, bukan S + V + C karena 'read' bukan linking verb."
+            },
+            {
+                question: "Dalam kalimat 'The teacher made the lesson easy', pola kalimatnya adalah:",
+                options: ["S + V + O", "S + V + C", "S + V + IO + DO", "S + V + O + C"],
+                correct: 3,
+                explanation: "The teacher (S) + made (V) + the lesson (O) + easy (C). 'Easy' adalah object complement yang menjelaskan 'the lesson'."
+            },
+            {
+                question: "Kata kerja transitif memerlukan:",
+                options: ["Complement", "Object", "Indirect Object", "Linking Verb"],
+                correct: 1,
+                explanation: "Kata kerja transitif memerlukan objek untuk melengkapi maknanya, seperti dalam pola S + V + O."
+            }
+        ];
+
+        // Initialize app
+        function init() {
+            showHome();
+            updateOverallProgress();
+        }
+
+        // Navigation functions
+        function showHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('learning-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+        }
+
+        function showLearning() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('learning-page').classList.remove('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+            showPattern(1);
+        }
+
+        function showQuiz() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('learning-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            startQuiz();
+        }
+
+        // Pattern functions
+        function showPattern(patternNum) {
+            currentPattern = patternNum;
+            const pattern = patterns[patternNum];
+            
+            // Update navigation buttons
+            document.querySelectorAll('.pattern-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('bg-gray-300', 'text-gray-700');
+            });
+            document.getElementById(`pattern-btn-${patternNum}`).classList.remove('bg-gray-300', 'text-gray-700');
+            document.getElementById(`pattern-btn-${patternNum}`).classList.add('bg-blue-500', 'text-white');
+            
+            // Update content
+            const content = `
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">${pattern.title}</h3>
+                    <p class="text-lg text-gray-600 mb-6">${pattern.description}</p>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl mb-8">
+                        <h4 class="text-lg font-semibold text-blue-800 mb-3">📝 Penjelasan</h4>
+                        <p class="text-blue-700">${pattern.explanation}</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl mb-8">
+                        <h4 class="text-lg font-semibold text-green-800 mb-3">🏗️ Struktur</h4>
+                        <div class="text-2xl font-bold text-green-700 text-center py-4 bg-white rounded-lg">
+                            ${pattern.structure}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl mb-8">
+                        <h4 class="text-lg font-semibold text-purple-800 mb-4">💡 Contoh Kalimat</h4>
+                        <div class="space-y-4">
+                            ${pattern.examples.map(example => `
+                                <div class="bg-white p-4 rounded-lg border-l-4 border-purple-400">
+                                    <div class="font-semibold text-gray-800 mb-1">${example.sentence}</div>
+                                    <div class="text-sm text-purple-600 mb-1">${example.breakdown}</div>
+                                    <div class="text-sm text-gray-600 italic">${example.meaning}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-6 rounded-xl">
+                        <h4 class="text-lg font-semibold text-orange-800 mb-3">💡 Tips Penting</h4>
+                        <ul class="space-y-2">
+                            ${pattern.tips.map(tip => `
+                                <li class="flex items-start">
+                                    <span class="text-orange-500 mr-2">•</span>
+                                    <span class="text-orange-700">${tip}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button onclick="markPatternComplete(${patternNum})" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            ✅ Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('pattern-content').innerHTML = content;
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = patternNum === 1;
+            document.getElementById('next-btn').disabled = patternNum === 5;
+            
+            updateLearningProgress();
+        }
+
+        function nextPattern() {
+            if (currentPattern < 5) {
+                showPattern(currentPattern + 1);
+            }
+        }
+
+        function previousPattern() {
+            if (currentPattern > 1) {
+                showPattern(currentPattern - 1);
+            }
+        }
+
+        function markPatternComplete(patternNum) {
+            completedPatterns.add(patternNum);
+            updateLearningProgress();
+            updateOverallProgress();
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '✅ Selesai!';
+            button.classList.remove('bg-green-500', 'hover:bg-green-600');
+            button.classList.add('bg-gray-400');
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-gray-400');
+                button.classList.add('bg-green-500', 'hover:bg-green-600');
+                button.disabled = false;
+            }, 2000);
+        }
+
+        function updateLearningProgress() {
+            const completed = completedPatterns.size;
+            const total = 5;
+            const percentage = (completed / total) * 100;
+            
+            document.getElementById('learning-progress').textContent = `${completed}/${total}`;
+            document.getElementById('learning-progress-bar').style.width = `${percentage}%`;
+        }
+
+        function updateOverallProgress() {
+            const completed = completedPatterns.size;
+            const total = 5;
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('overall-progress').textContent = `${percentage}%`;
+        }
+
+        // Quiz functions
+        function startQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const question = quizQuestions[currentQuizQuestion];
+            const progress = ((currentQuizQuestion + 1) / quizQuestions.length) * 100;
+            
+            document.getElementById('quiz-progress').textContent = `${currentQuizQuestion + 1}/${quizQuestions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+            
+            const content = `
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                        Soal ${currentQuizQuestion + 1}: ${question.question}
+                    </h3>
+                    
+                    <div class="space-y-3 mb-8">
+                        ${question.options.map((option, index) => `
+                            <button onclick="selectAnswer(${index})" 
+                                    class="quiz-option w-full text-left p-4 border-2 border-gray-200 rounded-lg hover:border-blue-300 transition-colors"
+                                    id="option-${index}">
+                                <span class="font-medium">${String.fromCharCode(65 + index)}.</span> ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="quiz-explanation" class="hidden bg-blue-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-blue-800 mb-2">💡 Penjelasan:</h4>
+                        <p class="text-blue-700">${question.explanation}</p>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button onclick="previousQuizQuestion()" 
+                                class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors ${currentQuizQuestion === 0 ? 'opacity-50 cursor-not-allowed' : ''}"
+                                ${currentQuizQuestion === 0 ? 'disabled' : ''}>
+                            ← Sebelumnya
+                        </button>
+                        
+                        <button onclick="submitAnswer()" 
+                                id="submit-btn"
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors opacity-50 cursor-not-allowed"
+                                disabled>
+                            ${currentQuizQuestion === quizQuestions.length - 1 ? 'Selesai' : 'Selanjutnya →'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('quiz-content').innerHTML = content;
+        }
+
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            
+            // Reset all options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('border-blue-500', 'bg-blue-50');
+            });
+            
+            // Highlight selected option
+            const selectedOption = document.getElementById(`option-${answerIndex}`);
+            selectedOption.classList.add('border-blue-500', 'bg-blue-50');
+            
+            // Enable submit button
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+            
+            const question = quizQuestions[currentQuizQuestion];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            if (isCorrect) {
+                quizScore++;
+            }
+            
+            // Show correct/incorrect feedback
+            document.querySelectorAll('.quiz-option').forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedAnswer && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+                option.disabled = true;
+            });
+            
+            // Show explanation
+            document.getElementById('quiz-explanation').classList.remove('hidden');
+            
+            // Update submit button
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.onclick = nextQuizQuestion;
+            submitBtn.textContent = currentQuizQuestion === quizQuestions.length - 1 ? 'Lihat Hasil' : 'Selanjutnya →';
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizQuestion < quizQuestions.length - 1) {
+                currentQuizQuestion++;
+                selectedAnswer = null;
+                showQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function previousQuizQuestion() {
+            if (currentQuizQuestion > 0) {
+                currentQuizQuestion--;
+                selectedAnswer = null;
+                showQuizQuestion();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = 'Luar biasa! Anda sangat menguasai materi ini! 🌟';
+            } else if (percentage >= 70) {
+                message = 'Bagus! Anda sudah cukup memahami materi ini! 👍';
+            } else if (percentage >= 50) {
+                message = 'Tidak buruk! Masih perlu sedikit latihan lagi. 💪';
+            } else {
+                message = 'Jangan menyerah! Coba pelajari materi lagi dan ulangi kuis. 📚';
+            }
+            
+            document.getElementById('final-score').textContent = quizScore;
+            document.getElementById('score-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            showQuizQuestion();
+        }
+
+        // Initialize app when page loads
+        window.onload = init;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9693ad9eb2343104',t:'MTc1NDIwMTcwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
